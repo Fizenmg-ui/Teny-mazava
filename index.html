@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Famakafakana ny Feo</title>
+
+<style>
+:root{
+    --blue:#12a8ff;
+    --blueDark:#07527d;
+    --brown:#765033;
+    --brownDark:#422b1b;
+    --black:#050b10;
+    --panel:#0c151c;
+    --border:#21485e;
+    --white:#ffffff;
+    --gray:#91a5b0;
+    --green:#22d69a;
+    --red:#ff5c5c;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    padding:15px;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 0%,#07547d,transparent 32%),
+        radial-gradient(circle at 90% 100%,#54321e,transparent 35%),
+        linear-gradient(135deg,#020609,#10212b,#21170f);
+}
+
+.app{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+
+    background:rgba(4,11,17,.97);
+    border:1px solid var(--border);
+    border-radius:28px;
+
+    box-shadow:0 0 70px #008bd533;
+}
+
+header{
+    text-align:center;
+    padding:10px 0 25px;
+}
+
+.logo{
+    width:85px;
+    height:85px;
+    margin:auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    font-size:40px;
+
+    background:
+        linear-gradient(145deg,var(--blue),var(--blueDark));
+
+    box-shadow:0 0 35px #159eea66;
+}
+
+h1{
+    margin:15px 0 8px;
+    font-size:27px;
+}
+
+.subtitle{
+    color:var(--gray);
+    line-height:1.7;
+}
+
+.panel{
+    margin-bottom:17px;
+    padding:20px;
+
+    background:#ffffff07;
+    border:1px solid #ffffff12;
+    border-radius:20px;
+}
+
+h2{
+    margin-bottom:15px;
+    font-size:19px;
+}
+
+.info{
+    color:var(--gray);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.field{
+    padding:14px;
+
+    color:#a9bac4;
+    background:#09131b;
+
+    border:1px solid #28404e;
+    border-radius:13px;
+}
+
+.field label{
+    display:block;
+    margin-bottom:8px;
+    font-size:12px;
+}
+
+select{
+    width:100%;
+    color:white;
+    background:#09131b;
+    border:0;
+    outline:0;
+    font-size:14px;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:16px;
+}
+
+button,
+.fileButton{
+    padding:13px 19px;
+
+    color:white;
+
+    border:0;
+    border-radius:40px;
+
+    font-weight:bold;
+    cursor:pointer;
+
+    background:
+        linear-gradient(135deg,#079bf5,#075185);
+
+    box-shadow:0 0 22px #078fe544;
+
+    transition:.15s;
+}
+
+button:hover,
+.fileButton:hover{
+    transform:translateY(-2px);
+}
+
+button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.brown{
+    background:
+        linear-gradient(135deg,#98704b,#4d301c);
+}
+
+.red{
+    background:
+        linear-gradient(135deg,#d94b4b,#722323);
+}
+
+.green{
+    background:
+        linear-gradient(135deg,#16c991,#087957);
+}
+
+.fileButton{
+    display:inline-block;
+}
+
+.fileButton input{
+    display:none;
+}
+
+.status{
+    margin-top:14px;
+    text-align:center;
+    color:var(--gray);
+    font-size:13px;
+}
+
+.status.live{
+    color:var(--green);
+}
+
+.status.error{
+    color:var(--red);
+}
+
+.liveBox{
+    margin-top:15px;
+    min-height:110px;
+    padding:16px;
+
+    color:white;
+
+    background:#071017;
+
+    border:1px solid #21465c;
+    border-radius:15px;
+
+    line-height:1.8;
+    font-size:16px;
+}
+
+textarea{
+    width:100%;
+    min-height:140px;
+
+    margin-top:12px;
+    padding:15px;
+
+    color:white;
+    background:#071017;
+
+    border:1px solid #21465c;
+    border-radius:15px;
+
+    resize:vertical;
+    outline:none;
+
+    font-size:16px;
+    line-height:1.6;
+}
+
+textarea:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 20px #159eea22;
+}
+
+.letters{
+    display:grid;
+    grid-template-columns:repeat(13,1fr);
+    gap:6px;
+    margin-top:15px;
+}
+
+.letter{
+    padding:10px 4px;
+    text-align:center;
+
+    font-weight:bold;
+
+    background:#ffffff06;
+
+    border:1px solid #52636d;
+    border-radius:12px;
+}
+
+.letter.ok{
+    color:#55c8ff;
+
+    background:#078fca22;
+    border-color:#18aeea;
+
+    box-shadow:0 0 10px #159eea22;
+}
+
+.letter.bad{
+    color:#cda58c;
+
+    background:#7b3e2722;
+    border-color:#9a5637;
+}
+
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.metric{
+    padding:15px;
+    text-align:center;
+
+    background:#ffffff06;
+
+    border:1px solid #ffffff0e;
+    border-radius:15px;
+}
+
+.metricIcon{
+    font-size:23px;
+}
+
+.value{
+    margin-top:7px;
+    color:#55c8ff;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.small{
+    margin-top:5px;
+    color:#7f929e;
+    font-size:11px;
+}
+
+.scoreBox{
+    text-align:center;
+}
+
+.circle{
+    width:190px;
+    height:190px;
+
+    margin:15px auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(circle,#0e1922 58%,transparent 59%),
+        conic-gradient(#159fe9 0deg,#263742 0deg);
+}
+
+.score{
+    font-size:48px;
+    font-weight:bold;
+}
+
+.scoreLabel{
+    color:var(--gray);
+    font-size:12px;
+}
+
+canvas{
+    width:100%;
+    height:210px;
+
+    background:#071017;
+
+    border:1px solid #1e3542;
+    border-radius:14px;
+}
+
+.fileName{
+    margin-top:12px;
+    color:#55c8ff;
+    font-size:13px;
+    word-break:break-word;
+}
+
+audio{
+    width:100%;
+    margin-top:14px;
+}
+
+.result{
+    margin-top:15px;
+    padding:16px;
+
+    background:#071017;
+
+    border:1px solid #21465c;
+    border-radius:15px;
+
+    line-height:1.8;
+}
+
+.good{
+    color:var(--green);
+}
+
+.medium{
+    color:#55c8ff;
+}
+
+.low{
+    color:#ff9c6a;
+}
+
+.warning{
+    padding:14px;
+
+    color:#cdb19b;
+
+    background:#7d4d2318;
+
+    border:1px solid #8d603733;
+
+    border-radius:13px;
+
+    font-size:12px;
+    line-height:1.7;
+}
+
+@media(max-width:750px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .metrics{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .letters{
+        grid-template-columns:repeat(7,1fr);
+    }
+
+    h1{
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+<div class="logo">🎙️</div>
+
+<h1>
+FAMAKAFAKANA NY FAHAFAHA-MIKORIRA NY FEO
+</h1>
+
+<div class="subtitle">
+
+Fampiharana handinihana ny feo,
+ny teny lazaina ary ny fahafahana
+manonona litera.
+
+<br>
+
+🎤 Mikrô • 📝 Fanoratana • 🔤 Abidy • 📊 Naoty
+
+</div>
+
+</header>
+
+
+<!-- FIKIRANA -->
+
+<section class="panel">
+
+<h2>⚙️ Fikirana</h2>
+
+<div class="grid">
+
+<div class="field">
+
+<label>🌍 Fiteny</label>
+
+<select id="language">
+
+<option value="mg-MG">🇲🇬 Malagasy</option>
+<option value="fr-FR">🇫🇷 Français</option>
+<option value="en-US">🇬🇧 English</option>
+<option value="es-ES">🇪🇸 Español</option>
+<option value="de-DE">🇩🇪 Deutsch</option>
+<option value="it-IT">🇮🇹 Italiano</option>
+<option value="pt-PT">🇵🇹 Português</option>
+<option value="ru-RU">🇷🇺 Русский</option>
+<option value="ar-SA">🇸🇦 العربية</option>
+<option value="ja-JP">🇯🇵 日本語</option>
+<option value="zh-CN">🇨🇳 中文</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>🔐 Fomba fampiasana</label>
+
+HTTPS / Navigateur
+
+</div>
+
+<div class="field">
+
+<label>🎤 Toetry ny mikrô</label>
+
+<div id="deviceStatus">
+Vonona
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MICRO -->
+
+<section class="panel">
+
+<h2>🎙️ Fandraisam-peo</h2>
+
+<div class="info">
+
+Tsindrio <b>Manomboka</b>,
+avelao hampiasa ny mikrô ny navigateur,
+ary manonona teny na fehezanteny.
+
+<br><br>
+
+Rehefa vita dia tsindrio
+<b>Ajanony</b>.
+
+</div>
+
+<div class="actions">
+
+<button id="startButton">
+🎙️ Manomboka
+</button>
+
+<button id="stopButton"
+class="red"
+disabled>
+⏹ Ajanony
+</button>
+
+<button id="cancelButton"
+class="brown"
+disabled>
+✖ Foano
+</button>
+
+</div>
+
+<div id="micStatus"
+class="status">
+🔴 Tsy mandeha ny mikrô
+</div>
+
+</section>
+
+
+<!-- TRANSCRIPTION -->
+
+<section class="panel">
+
+<h2>📝 Transcription</h2>
+
+<div class="info">
+
+Ny teny lazainao dia hiseho eto
+rehefa mandeha ny fanoratana feo.
+
+</div>
+
+<textarea
+id="transcript"
+placeholder="Eto no hiseho ny zavatra nolazainao..."
+></textarea>
+
+<div
+id="liveTranscript"
+class="liveBox">
+
+Miandry ny feonao...
+
+</div>
+
+<div class="actions">
+
+<button
+id="analyzeButton"
+class="green">
+
+🔎 HAMAKAFAKA NY TENY
+
+</button>
+
+<button
+id="copyButton">
+
+📋 Adikao
+
+</button>
+
+<button
+id="clearButton"
+class="brown">
+
+🗑 Fafao
+
+</button>
+
+</div>
+
+<div id="analysisResult"
+class="result">
+
+Miandry ny fanadihadiana...
+
+</div>
+
+</section>
+
+
+<!-- AUDIO -->
+
+<section class="panel">
+
+<h2>📂 Ampidiro rakipeo</h2>
+
+<div class="info">
+
+Raha tsy mandeha ny transcription amin'ny navigateur,
+azonao atao ny mampiditra rakipeo efa voatahiry.
+
+Tohanana ny MP3, WAV, M4A, OGG ary AMR
+raha eken'ny navigateur.
+
+</div>
+
+<div class="actions">
+
+<label class="fileButton">
+
+📂 Safidio ny rakipeo
+
+<input
+id="audioFile"
+type="file"
+accept="audio/*,.amr,.wav,.mp3,.m4a,.ogg">
+
+</label>
+
+</div>
+
+<div
+id="fileName"
+class="fileName">
+</div>
+
+<audio
+id="audioPlayer"
+controls
+hidden>
+</audio>
+
+</section>
+
+
+<!-- ALPHABET -->
+
+<section class="panel">
+
+<h2>🔤 Fandinihana ny abidy</h2>
+
+<div class="info">
+
+🟦 = hita ao amin'ny transcription
+
+<br>
+
+🟫 = mbola tsy hita
+
+</div>
+
+<div id="alphabet"
+class="letters">
+</div>
+
+</section>
+
+
+<!-- METRIQUE -->
+
+<section class="panel">
+
+<h2>📊 Fandrefesana ny feo</h2>
+
+<div class="metrics">
+
+<div class="metric">
+
+<div class="metricIcon">🎵</div>
+
+<div id="pitch"
+class="value">
+—
+</div>
+
+<div class="small">
+Haavon'ny feo
+</div>
+
+</div>
+
+<div class="metric">
+
+<div class="metricIcon">🌊</div>
+
+<div id="stability"
+class="value">
+—
+</div>
+
+<div class="small">
+Fahamarinan'ny feo
+</div>
+
+</div>
+
+<div class="metric">
+
+<div class="metricIcon">🔊</div>
+
+<div id="dynamic"
+class="value">
+—
+</div>
+
+<div class="small">
+Fiovan'ny hamafin'ny feo
+</div>
+
+</div>
+
+<div class="metric">
+
+<div class="metricIcon">⏱️</div>
+
+<div id="duration"
+class="value">
+—
+</div>
+
+<div class="small">
+Halavan'ny feo
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SCORE -->
+
+<section class="panel scoreBox">
+
+<h2>🏆 Naoty</h2>
+
+<div
+id="scoreCircle"
+class="circle">
+
+<div>
+
+<div id="score"
+class="score">
+0
+</div>
+
+<div class="scoreLabel">
+/ 100
+</div>
+
+</div>
+
+</div>
+
+<div id="advice"
+class="info">
+
+Mitenena aloha,
+avy eo tsindrio
+« HAMAKAFAKA NY TENY ».
+
+</div>
+
+</section>
+
+
+<!-- GRAPH -->
+
+<section class="panel">
+
+<h2>📈 Fiovan'ny feo</h2>
+
+<canvas id="graph"></canvas>
+
+</section>
+
+
+<!-- FANAZAVANA -->
+
+<section class="panel">
+
+<h2>ℹ️ Fanazavana</h2>
+
+<div class="warning">
+
+<b>1.</b> Tsindrio
+<b>Manomboka</b>.
+
+<br><br>
+
+<b>2.</b> Omeo alalana hampiasa ny mikrô
+ny navigateur.
+
+<br><br>
+
+<b>3.</b> Mitenena mazava.
+
+<br><br>
+
+<b>4.</b> Tsindrio
+<b>Ajanony</b>.
+
+<br><br>
+
+<b>5.</b> Hiseho ao amin'ny boaty
+ny transcription.
+
+<br><br>
+
+<b>6.</b> Tsindrio
+<b>HAMAKAFAKA NY TENY</b>.
+
+<br><br>
+
+Hojerena ny litera,
+ny isan'ny teny,
+ny isan'ny litera,
+ary homena naoty
+ny valiny.
+
+<br><br>
+
+⚠️ Ny naoty dia fanombanana
+ara-teknika fotsiny.
+Tsy fanombanana ara-pitsaboana
+na ara-pahaizana manokana momba ny feo.
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   VARIABLE
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+let recognition = null;
+
+let isRecording = false;
+
+let finalText = "";
+
+let interimText = "";
+
+let microphoneStream = null;
+
+let mediaRecorder = null;
+
+let audioChunks = [];
+
+let recordingStart = 0;
+
+let pitches = [];
+
+let volumes = [];
+
+
+/* =====================================================
+   ALPHABET
+===================================================== */
+
+const alphabet =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+alphabet.forEach(letter => {
+
+    const div =
+        document.createElement("div");
+
+    div.className =
+        "letter";
+
+    div.id =
+        "letter-" + letter;
+
+    div.textContent =
+        letter;
+
+    $("alphabet").appendChild(div);
+
+});
+
+
+/* =====================================================
+   FANAMARINANA BROWSER
+===================================================== */
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+
+if(!SpeechRecognition){
+
+    $("micStatus").innerHTML =
+        "⚠️ Tsy tohanan'ity navigateur ity ny transcription mandeha ho azy.";
+
+}
+
+
+/* =====================================================
+   CREER RECOGNITION
+===================================================== */
+
+function createRecognition(){
+
+    if(!SpeechRecognition){
+
+        return null;
+
+    }
+
+    const rec =
+        new SpeechRecognition();
+
+    rec.continuous = true;
+
+    rec.interimResults = true;
+
+    rec.maxAlternatives = 1;
+
+    rec.lang =
+        $("language").value;
+
+
+    rec.onstart = () => {
+
+        $("micStatus").innerHTML =
+            "🟢 <b>Mandeha ny mikrô</b>";
+
+        $("micStatus")
+            .className =
+            "status live";
+
+        $("deviceStatus")
+            .textContent =
+            "Mandeha";
+
+        $("startButton")
+            .disabled = true;
+
+        $("stopButton")
+            .disabled = false;
+
+        $("cancelButton")
+            .disabled = false;
+
+    };
+
+
+    rec.onresult = event => {
+
+        let interim = "";
+
+        for(
+            let i = event.resultIndex;
+            i < event.results.length;
+            i++
+        ){
+
+            const text =
+                event.results[i][0]
+                    .transcript;
+
+            if(
+                event.results[i].isFinal
+            ){
+
+                finalText +=
+                    " " + text;
+
+            }
+            else{
+
+                interim +=
+                    " " + text;
+
+            }
+
+        }
+
+        interimText =
+            interim;
+
+        updateTranscript();
+
+    };
+
+
+    rec.onerror = event => {
+
+        console.log(
+            "Transcription error:",
+            event.error
+        );
+
+        if(
+            event.error ===
+            "not-allowed"
+        ){
+
+            $("micStatus").innerHTML =
+                "🚫 Tsy nomena alalana ny mikrô.";
+
+        }
+        else if(
+            event.error ===
+            "audio-capture"
+        ){
+
+            $("micStatus").innerHTML =
+                "🎤 Tsy hita ny mikrô.";
+
+        }
+        else if(
+            event.error ===
+            "network"
+        ){
+
+            $("micStatus").innerHTML =
+                "🌐 Olana amin'ny fifandraisana.";
+
+        }
+        else if(
+            event.error ===
+            "no-speech"
+        ){
+
+            $("micStatus").innerHTML =
+                "🔇 Tsy naheno feo.";
+
+        }
+
+    };
+
+
+    rec.onend = () => {
+
+        if(isRecording){
+
+            try{
+
+                rec.start();
+
+            }
+            catch(e){}
+
+        }
+
+    };
+
+
+    return rec;
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+$("startButton")
+.addEventListener(
+    "click",
+    startRecording
+);
+
+
+async function startRecording(){
+
+    try{
+
+        if(
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ){
+
+            throw new Error(
+                "Microphone tsy tohanan'ny navigateur"
+            );
+
+        }
+
+
+        microphoneStream =
+            await navigator
+                .mediaDevices
+                .getUserMedia({
+                    audio:true
+                });
+
+
+        finalText = "";
+
+        interimText = "";
+
+        pitches = [];
+
+        volumes = [];
+
+
+        $("transcript")
+            .value = "";
+
+
+        $("liveTranscript")
+            .textContent =
+            "🎙️ Mihaino anao...";
+
+
+        recordingStart =
+            Date.now();
+
+
+        /* MediaRecorder */
+
+        audioChunks = [];
+
+
+        try{
+
+            mediaRecorder =
+                new MediaRecorder(
+                    microphoneStream
+                );
+
+            mediaRecorder
+                .ondataavailable =
+                event => {
+
+                    if(
+                        event.data.size > 0
+                    ){
+
+                        audioChunks.push(
+                            event.data
+                        );
+
+                    }
+
+                };
+
+            mediaRecorder.start();
+
+        }
+        catch(e){
+
+            console.log(
+                "MediaRecorder:",
+                e
+            );
+
+        }
+
+
+        /* Speech Recognition */
+
+        recognition =
+            createRecognition();
+
+
+        if(recognition){
+
+            recognition.lang =
+                $("language").value;
+
+            recognition.start();
+
+        }
+
+        isRecording = true;
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        $("micStatus").innerHTML =
+            "🚫 Tsy afaka mampandeha ny mikrô.<br>" +
+            "Jereo ny fahazoan-dàlana Microphone.";
+
+        $("micStatus")
+            .className =
+            "status error";
+
+    }
+
+}
+
+
+/* =====================================================
+   STOP
+===================================================== */
+
+$("stopButton")
+.addEventListener(
+    "click",
+    stopRecording
+);
+
+
+function stopRecording(){
+
+    isRecording = false;
+
+
+    if(recognition){
+
+        try{
+
+            recognition.stop();
+
+        }
+        catch(e){}
+
+    }
+
+
+    if(
+        mediaRecorder &&
+        mediaRecorder.state !==
+        "inactive"
+    ){
+
+        mediaRecorder.stop();
+
+    }
+
+
+    if(microphoneStream){
+
+        microphoneStream
+            .getTracks()
+            .forEach(
+                track =>
+                    track.stop()
+            );
+
+    }
+
+
+    const seconds =
+        (
+            Date.now() -
+            recordingStart
+        ) / 1000;
+
+
+    $("duration")
+        .textContent =
+        seconds.toFixed(1) +
+        " s";
+
+
+    $("startButton")
+        .disabled = false;
+
+    $("stopButton")
+        .disabled = true;
+
+    $("cancelButton")
+        .disabled = true;
+
+
+    $("micStatus")
+        .textContent =
+        "🔴 Fandraisam-peo vita";
+
+
+    $("deviceStatus")
+        .textContent =
+        "Vonona";
+
+
+    setTimeout(
+        () => {
+
+            updateTranscript();
+
+            analyzeWords();
+
+        },
+        500
+    );
+
+}
+
+
+/* =====================================================
+   CANCEL
+===================================================== */
+
+$("cancelButton")
+.addEventListener(
+    "click",
+    cancelRecording
+);
+
+
+function cancelRecording(){
+
+    isRecording = false;
+
+    finalText = "";
+
+    interimText = "";
+
+
+    if(recognition){
+
+        try{
+
+            recognition.abort();
+
+        }
+        catch(e){}
+
+    }
+
+
+    if(
+        mediaRecorder &&
+        mediaRecorder.state !==
+        "inactive"
+    ){
+
+        mediaRecorder.stop();
+
+    }
+
+
+    if(microphoneStream){
+
+        microphoneStream
+            .getTracks()
+            .forEach(
+                track =>
+                    track.stop()
+            );
+
+    }
+
+
+    $("transcript")
+        .value = "";
+
+    $("liveTranscript")
+        .textContent =
+        "Nofoanana ny fandraisam-peo.";
+
+
+    $("startButton")
+        .disabled = false;
+
+    $("stopButton")
+        .disabled = true;
+
+    $("cancelButton")
+        .disabled = true;
+
+}
+
+
+/* =====================================================
+   TRANSCRIPTION
+===================================================== */
+
+function updateTranscript(){
+
+    const text =
+        (
+            finalText +
+            " " +
+            interimText
+        )
+        .replace(/\s+/g," ")
+        .trim();
+
+
+    $("liveTranscript")
+        .textContent =
+        text ||
+        "🎙️ Mihaino...";
+
+
+    $("transcript")
+        .value =
+        text;
+
+}
+
+
+/* =====================================================
+   BOUTON ANALYSE
+===================================================== */
+
+$("analyzeButton")
+.addEventListener(
+    "click",
+    analyzeWords
+);
+
+
+function analyzeWords(){
+
+    const text =
+        $("transcript")
+            .value
+            .trim();
+
+
+    if(!text){
+
+        $("analysisResult")
+            .innerHTML =
+            "⚠️ Tsy mbola misy teny azo hamakafakana.";
+
+        return;
+
+    }
+
+
+    /* -------------------------------
+       WORDS
+    -------------------------------- */
+
+    const words =
+        text
+            .split(/\s+/)
+            .filter(Boolean);
+
+
+    /* -------------------------------
+       LETTERS
+    -------------------------------- */
+
+    const clean =
+        removeAccents(
+            text
+        )
+        .toUpperCase();
+
+
+    let lettersFound = 0;
+
+
+    alphabet.forEach(
+        letter => {
+
+            const el =
+                $("letter-" +
+                    letter);
+
+
+            if(
+                clean.includes(
+                    letter
+                )
+            ){
+
+                el.className =
+                    "letter ok";
+
+                lettersFound++;
+
+            }
+            else{
+
+                el.className =
+                    "letter bad";
+
+            }
+
+        }
+    );
+
+
+    /* -------------------------------
+       DIFFERENT LETTERS
+    -------------------------------- */
+
+    const alphabetScore =
+        Math.round(
+            (
+                lettersFound /
+                26
+            ) * 100
+        );
+
+
+    /* -------------------------------
+       WORD SCORE
+    -------------------------------- */
+
+    const wordScore =
+        Math.min(
+            100,
+            words.length * 4
+        );
+
+
+    /* -------------------------------
+       LENGTH
+    -------------------------------- */
+
+    const characters =
+        clean
+            .replace(
+                /[^A-Z]/g,
+                ""
+            )
+            .length;
+
+
+    const lengthScore =
+        Math.min(
+            100,
+            characters * 2
+        );
+
+
+    /* -------------------------------
+       FINAL SCORE
+    -------------------------------- */
+
+    const score =
+        Math.round(
+            alphabetScore * .50 +
+            wordScore * .25 +
+            lengthScore * .25
+        );
+
+
+    updateScore(score);
+
+
+    let className =
+        "medium";
+
+    let message =
+        "Tsara ny vokatra.";
+
+
+    if(score >= 80){
+
+        className =
+            "good";
+
+        message =
+            "Tena tsara! Betsaka ny litera sy teny voatonona.";
+
+    }
+    else if(score < 50){
+
+        className =
+            "low";
+
+        message =
+            "Mbola mila fanazaran-tena bebe kokoa ny fanononana.";
+
+    }
+
+
+    $("analysisResult")
+        .innerHTML = `
+
+        <div class="${className}">
+
+        <b>🔎 VOKATRA</b>
+
+        <br><br>
+
+        📝 Isan'ny teny:
+        <b>${words.length}</b>
+
+        <br>
+
+        🔤 Litera samihafa:
+        <b>${lettersFound}/26</b>
+
+        <br>
+
+        📊 Fandrakofana ny abidy:
+        <b>${alphabetScore}%</b>
+
+        <br>
+
+        🔡 Isan'ny litera:
+        <b>${characters}</b>
+
+        <br><br>
+
+        🏆 Naoty:
+        <b>${score}/100</b>
+
+        <br><br>
+
+        ${message}
+
+        </div>
+
+        `;
+
+}
+
+
+/* =====================================================
+   REMOVE ACCENTS
+===================================================== */
+
+function removeAccents(text){
+
+    return text
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        );
+
+}
+
+
+/* =====================================================
+   SCORE
+===================================================== */
+
+function updateScore(score){
+
+    score =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                score
+            )
+        );
+
+
+    $("score")
+        .textContent =
+        score;
+
+
+    const degree =
+        score * 3.6;
+
+
+    $("scoreCircle")
+        .style.background = `
+
+        radial-gradient(
+            circle,
+            #0e1922 58%,
+            transparent 59%
+        ),
+
+        conic-gradient(
+            #159fe9 0deg,
+            #159fe9 ${degree}deg,
+            #263742 ${degree}deg
+        )
+
+        `;
+
+
+    if(score >= 80){
+
+        $("advice")
+            .innerHTML =
+            "🟢 <b>Tena tsara!</b> " +
+            "Tsara ny fahasamihafan'ny teny sy litera hita.";
+
+    }
+    else if(score >= 50){
+
+        $("advice")
+            .innerHTML =
+            "🔵 <b>Antonony.</b> " +
+            "Mbola azo hatsaraina amin'ny fanazaran-tena.";
+
+    }
+    else{
+
+        $("advice")
+            .innerHTML =
+            "🟤 <b>Mbola ambany.</b> " +
+            "Andramo miteny miadana sy mazava kokoa.";
+
+    }
+
+}
+
+
+/* =====================================================
+   COPY
+===================================================== */
+
+$("copyButton")
+.addEventListener(
+    "click",
+    async () => {
+
+        const text =
+            $("transcript")
+                .value;
+
+
+        if(!text){
+
+            return;
+
+        }
+
+
+        try{
+
+            await navigator
+                .clipboard
+                .writeText(
+                    text
+                );
+
+
+            alert(
+                "✅ Voakopia ny transcription."
+            );
+
+        }
+        catch(e){
+
+            alert(
+                "Tsy afaka nandika."
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   CLEAR
+===================================================== */
+
+$("clearButton")
+.addEventListener(
+    "click",
+    () => {
+
+        finalText = "";
+
+        interimText = "";
+
+
+        $("transcript")
+            .value = "";
+
+
+        $("liveTranscript")
+            .textContent =
+            "Miandry ny feonao...";
+
+
+        $("analysisResult")
+            .textContent =
+            "Miandry ny fanadihadiana...";
+
+
+        alphabet.forEach(
+            letter => {
+
+                $("letter-" +
+                    letter)
+                    .className =
+                    "letter";
+
+            }
+        );
+
+
+        updateScore(0);
+
+    }
+);
+
+
+/* =====================================================
+   LANGUAGE
+===================================================== */
+
+$("language")
+.addEventListener(
+    "change",
+    () => {
+
+        if(recognition){
+
+            recognition.lang =
+                $("language").value;
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   AUDIO FILE
+===================================================== */
+
+$("audioFile")
+.addEventListener(
+    "change",
+    event => {
+
+        const file =
+            event.target.files[0];
+
+
+        if(!file){
+
+            return;
+
+        }
+
+
+        $("fileName")
+            .textContent =
+            "🎵 " + file.name;
+
+
+        $("audioPlayer")
+            .src =
+            URL.createObjectURL(
+                file
+            );
+
+
+        $("audioPlayer")
+            .hidden =
+            false;
+
+    }
+);
+
+
+/* =====================================================
+   AUDIO RECORDING
+===================================================== */
+
+if(
+    window.MediaRecorder
+){
+
+    console.log(
+        "MediaRecorder vonona."
+    );
+
+}
+
+
+/* =====================================================
+   FIN
+===================================================== */
+
+console.log(
+    "Fampiharana vonona."
+);
+
+</script>
+
+</body>
+</html>
